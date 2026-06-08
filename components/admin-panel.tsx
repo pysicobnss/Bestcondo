@@ -94,8 +94,34 @@ export function AdminPanel({ initialGames }: { initialGames: Game[] }) {
           </div>
 
           <div className="flex flex-col gap-1">
+            <label htmlFor="description" className="text-xs font-bold uppercase tracking-wider text-primary">
+              Descrição
+            </label>
+            <textarea
+              id="description"
+              name="description"
+              rows={3}
+              placeholder="Breve descrição do jogo..."
+              className="resize-y rounded-lg border-2 border-primary bg-input px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label htmlFor="imageUrl" className="text-xs font-bold uppercase tracking-wider text-primary">
+              Imagem por URL
+            </label>
+            <input
+              id="imageUrl"
+              name="imageUrl"
+              type="url"
+              placeholder="https://exemplo.com/imagem.png"
+              className="rounded-lg border-2 border-primary bg-input px-3 py-2 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-ring"
+            />
+          </div>
+
+          <div className="flex flex-col gap-1">
             <label htmlFor="image" className="text-xs font-bold uppercase tracking-wider text-primary">
-              Imagem do Jogo
+              Ou enviar arquivo de imagem
             </label>
             <input
               id="image"
@@ -104,6 +130,9 @@ export function AdminPanel({ initialGames }: { initialGames: Game[] }) {
               accept="image/*"
               className="rounded-lg border-2 border-primary bg-input px-3 py-2 text-sm text-foreground outline-none file:mr-3 file:rounded file:border-0 file:bg-primary file:px-3 file:py-1 file:text-xs file:font-bold file:uppercase file:text-primary-foreground"
             />
+            <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
+              Se enviar um arquivo, ele terá prioridade sobre a URL.
+            </p>
           </div>
 
           {error && <p className="text-xs font-bold uppercase tracking-wider text-destructive">{error}</p>}
@@ -148,6 +177,9 @@ export function AdminPanel({ initialGames }: { initialGames: Game[] }) {
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <h3 className="truncate text-sm font-bold uppercase tracking-wide text-foreground">{game.name}</h3>
+                {game.description && (
+                  <p className="line-clamp-2 text-xs text-muted-foreground">{game.description}</p>
+                )}
                 <a
                   href={game.link}
                   target="_blank"

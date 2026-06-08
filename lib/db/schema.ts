@@ -4,6 +4,7 @@ export const games = pgTable("games", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   link: text("link").notNull(),
+  description: text("description"),
   imageUrl: text("image_url"),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 })

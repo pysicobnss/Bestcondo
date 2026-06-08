@@ -28,7 +28,12 @@ export default async function GameCondoPage({
           <h1 className="neon-text text-center text-2xl font-bold uppercase tracking-widest text-primary text-balance">
             {t.gameCondo}
           </h1>
-          <div className="w-[72px]" aria-hidden="true" />
+          <Link
+            href="/admin"
+            className="rounded-lg border-2 border-primary bg-foreground px-4 py-2 text-xs font-bold uppercase tracking-wider text-background transition-opacity hover:opacity-80"
+          >
+            ADM
+          </Link>
         </div>
 
         <p className="mb-8 text-center text-sm uppercase tracking-wider text-muted-foreground">{t.gamesTitle}</p>
