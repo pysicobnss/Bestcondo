@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation"
 import Image from "next/image"
 import Link from "next/link"
 import { addGame, removeGame } from "@/app/actions/games"
+import { logoutAdmin } from "@/app/actions/auth"
 import type { Game } from "@/lib/db/schema"
 
 export function AdminPanel({ initialGames }: { initialGames: Game[] }) {
@@ -53,7 +54,14 @@ export function AdminPanel({ initialGames }: { initialGames: Game[] }) {
         <h1 className="neon-text text-center text-2xl font-bold uppercase tracking-widest text-primary text-balance">
           Game Condo Admin
         </h1>
-        <div className="w-[72px]" aria-hidden="true" />
+        <form action={logoutAdmin}>
+          <button
+            type="submit"
+            className="rounded-lg border-2 border-destructive bg-background px-4 py-2 text-xs font-bold uppercase tracking-wider text-destructive transition-colors hover:bg-destructive hover:text-primary-foreground"
+          >
+            Sair
+          </button>
+        </form>
       </div>
 
       <div className="neon-border rounded-xl border-2 border-primary bg-card p-6">
